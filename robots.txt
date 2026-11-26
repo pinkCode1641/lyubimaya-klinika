@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pinkcode1641.github.io/lyubimaya-klinika/sitemap.xml
