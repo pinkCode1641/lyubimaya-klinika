@@ -211,7 +211,7 @@
       vr: random(-0.06, 0.06),
       flap: random(0, 10),
       life: 0,
-      max: random(0.4, 0.65),
+      max: random(0.22, 0.4),
       seed: random(0, 10),
       color: palette.color,
       dark: palette.dark,
@@ -248,7 +248,7 @@
       p.rot += p.vr * k;
       p.flap += (p.type === "butterfly" ? 0.34 : 0.05) * k;
 
-      var alpha = 0.95 * Math.min(1, p.life / 0.06) * Math.min(1, (p.max - p.life) / 0.18);
+      var alpha = 0.95 * Math.min(1, p.life / 0.04) * Math.min(1, (p.max - p.life) / 0.1);
       var sx = p.x - scrollX;
       var sy = p.y - scrollY;
 
