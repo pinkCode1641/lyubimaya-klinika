@@ -114,7 +114,7 @@
     ctx.stroke();
 
     // светлые пятна на крыльях
-    if (r > 9) {
+    if (r > 6.5) {
       ctx.fillStyle = p.light;
       ctx.globalAlpha = alpha * 0.9;
       var spots = [
@@ -183,7 +183,7 @@
     ctx.stroke();
 
     // точки в серединке
-    if (r > 8) {
+    if (r > 5.5) {
       ctx.fillStyle = "#b57a12";
       for (var d = 0; d < 5; d++) {
         var a = (d * Math.PI * 2) / 5;
@@ -202,16 +202,16 @@
 
     var particle = {
       type: flower ? "flower" : "butterfly",
-      x: clientX + window.scrollX - dx * 0.3 + random(-8, 8),
-      y: clientY + window.scrollY - dy * 0.3 + random(-8, 8),
-      vx: -dx * 0.016 + random(-0.5, 0.5),
-      vy: -0.2 - Math.random() * 0.4 + (flower ? 0.06 : 0),
-      r: (flower ? 9 : 10) + Math.random() * 5,
+      x: clientX + window.scrollX - dx * 0.06 + random(-4, 4),
+      y: clientY + window.scrollY - dy * 0.06 + random(-4, 4),
+      vx: -dx * 0.005 + random(-0.2, 0.2),
+      vy: -0.05 - Math.random() * 0.12 + (flower ? 0.02 : 0),
+      r: (flower ? 4.5 : 5.5) + Math.random() * 2.5,
       rot: random(0, Math.PI * 2),
       vr: random(-0.06, 0.06),
       flap: random(0, 10),
       life: 0,
-      max: random(0.75, 1.2),
+      max: random(0.4, 0.65),
       seed: random(0, 10),
       color: palette.color,
       dark: palette.dark,
@@ -220,9 +220,8 @@
     };
 
     particles.push(particle);
-    if (particles.length > 60) particles.shift();
-    wake();
-  }
+    if (particles.length > 70) particles.shift();
+    wake();  }
 
   function frame(now) {
     var dt = prevTime ? Math.min(32, now - prevTime) : 16;
@@ -249,7 +248,7 @@
       p.rot += p.vr * k;
       p.flap += (p.type === "butterfly" ? 0.34 : 0.05) * k;
 
-      var alpha = 0.95 * Math.min(1, p.life / 0.07) * Math.min(1, (p.max - p.life) / 0.32);
+      var alpha = 0.95 * Math.min(1, p.life / 0.06) * Math.min(1, (p.max - p.life) / 0.18);
       var sx = p.x - scrollX;
       var sy = p.y - scrollY;
 
@@ -288,12 +287,16 @@
     lastX = event.clientX;
     lastY = event.clientY;
 
-    if (distance < 2 || now - lastSpawn < 16) return;
+    if (distance < 2 || now - lastSpawn < 30) return;
     lastSpawn = now;
 
-    spawn(event.clientX, event.clientY, dx, dy);
-    if (distance > 28) spawn(event.clientX, event.clientY, dx, dy);
-    if (distance > 70) spawn(event.clientX, event.clientY, dx, dy);
+    var count = 6;
+    if (distance > 30) count++;
+    if (distance > 70) count++;
+
+    for (var n = 0; n < count; n++) {
+      spawn(event.clientX, event.clientY, dx, dy);
+    }
   }
 
   window.addEventListener("resize", function () {
